@@ -1,0 +1,24 @@
+type Query {
+  comptes: [Profil!]!
+}
+type Mutation {
+  creerCompte(saisie: SaisieCompte!): Profil
+  modifierCompte(id: ID!, saisie: SaisieCompte!): Profil
+  supprimerCompte(id: ID!): Boolean
+}
+type Profil {
+  id: ID!
+  nom: String!
+  email: String!
+  role: Role!
+}
+enum Role {
+  ADMIN
+  MEMBRE
+}
+input SaisieCompte {
+  nom: String!
+  email: String!
+  motDePasse: String
+  role: Role!
+}
