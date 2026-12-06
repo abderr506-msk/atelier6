@@ -51,33 +51,8 @@ Pour tester le parcours complet, se connecter en tant qu’administrateur, crée
 
 ## Diagramme de classes
 
-```mermaid
-classDiagram
-    class Compte {
-        Long id
-        String nom
-        String email
-        String motDePasseHash
-        Role role
-    }
+![Page de connexion](interfaces/im6.PNG)
 
-    class Role {
-        <<enumeration>>
-        ADMIN
-        MEMBRE
-    }
-
-    class CompteRepository
-    class CompteService
-    class ProfilResource
-    class GestionComptes
-
-    ProfilResource --> CompteService
-    GestionComptes --> CompteService
-    CompteService --> CompteRepository
-    CompteRepository --> Compte
-    Compte --> Role
-```
 
 Chaque compte possède une adresse e-mail unique et un rôle. Le rôle détermine les opérations autorisées côté serveur.
 
