@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: atelier
+      MYSQL_USER: atelier
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-atelier-local-db}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-atelier-local-root}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u atelier -p\"$$MYSQL_PASSWORD\" atelier -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+  backend:
+    build: ./backend
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-atelier-local-db}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-AdminAtelier2026!}
+      DEMO_MEMBER_PASSWORD: ${DEMO_MEMBER_PASSWORD:-MembreAtelier2026!}
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports:
+      - "${ATELIER_PORT:-3000}:80"
+    depends_on:
+      - backend
+volumes:
+  mysql_data:
