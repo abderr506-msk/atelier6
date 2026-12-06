@@ -44,13 +44,11 @@ Pour tester le parcours complet, se connecter en tant qu’administrateur, crée
 ![Page de connexion](interfaces/im3.PNG)
 ### formulaire d'ajout utilisateur
 ![Page de connexion](interfaces/im4.PNG)
-### Page de connexion
 ### la fonction update des profils chez admin
 ![Page de connexion](interfaces/im5.PNG)
 
 
 ## Diagramme de classes
-
 ![Page de connexion](interfaces/im6.PNG)
 
 
