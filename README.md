@@ -49,7 +49,7 @@ Pour tester le parcours complet, se connecter en tant qu’administrateur, crée
 
 
 ## Diagramme de classes
-![Page de connexion](interfaces/im6.PNG)
+![diagrammes des classes](interfaces/im6.PNG)
 
 
 Chaque compte possède une adresse e-mail unique et un rôle. Le rôle détermine les opérations autorisées côté serveur.
@@ -81,5 +81,5 @@ Les données restent dans le volume MySQL `mysql_data`.
 
 **Abderrahmane Maski**
 
-- [GitHub](https://github.com/abdo-maski04)
-- [LinkedIn](https://www.linkedin.com/in/abderrahmane-maski-4a46262b9/)
+- principal github account: [GitHub](https://github.com/abdo-maski04)
+- linkedIn page: [LinkedIn](https://www.linkedin.com/in/abderrahmane-maski-4a46262b9/)
